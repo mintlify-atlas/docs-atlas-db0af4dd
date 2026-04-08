@@ -1,0 +1,52 @@
+---
+title: "Introduction"
+description: "An AI-powered 5-stage outbound prospecting system built for sales reps at Applause."
+---
+
+The Applause Outbound Engine is a standalone web application that executes the full outbound prospecting pipeline in a single interface. A rep submits a list of target accounts and receives a complete, personalized outreach package: every email, call script, and LinkedIn message written and ready to execute.
+
+## Who it's for
+
+The engine is built for **sales representatives** and **sales effectiveness teams** at Applause, a crowdtesting platform providing on-demand real-world functional testing across real devices, networks, and locations.
+
+## The five pipeline stages
+
+Each stage is powered by a Claude skill and requires rep approval before the pipeline advances.
+
+| Stage | Name | What it does |
+|-------|------|--------------|
+| 1 | Discovery | Scans for buying signals and company triggers. Returns prioritized account cards with signal quotes and persona mapping. |
+| 2 | ICP Builder | Builds enriched lead profiles. Scores contacts by data quality and intent signals. |
+| 3 | Lead Research | Deep research on each approved lead. Classifies by buyer role and maps pain points to individuals. |
+| 4 | Campaign / Cadences | Generates a complete multi-channel cadence: emails, LinkedIn touches, and phone talk tracks tailored to each buyer role. |
+| 5 | Export | Compiles all pipeline outputs into a single formatted document ready for Google Drive. |
+
+## What reps receive
+
+At the end of the pipeline, the rep receives a single briefing document containing:
+
+- Discovery intel on every target account
+- ICP analysis and enrichment data
+- Scored leads with role classification
+- Pre-written emails, LinkedIn messages, and call scripts
+
+## Phase 2 plans
+
+The current build (Phase 1) exports a compiled `.txt` briefing document that can be downloaded directly and shared via Google Drive. Phase 2 will add direct SalesLoft integration, loading sequences automatically with no copy-paste required.
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Walk through the full pipeline end-to-end in a few minutes.
+  </Card>
+  <Card title="Pipeline overview" icon="diagram-project" href="/pipeline/overview">
+    Understand the architecture and stage flow in detail.
+  </Card>
+  <Card title="Account intelligence" icon="magnifying-glass" href="/dashboard/account-intelligence">
+    See how the discovery stage surfaces account signals.
+  </Card>
+  <Card title="Claude skills" icon="brain" href="/skills/claude-skills">
+    Read about the Claude skill files that power each stage.
+  </Card>
+</CardGroup>

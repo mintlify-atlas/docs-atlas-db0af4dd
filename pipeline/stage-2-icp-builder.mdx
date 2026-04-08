@@ -1,0 +1,98 @@
+---
+title: 'Stage 2: ICP Builder'
+description: 'The Strategic ICP Builder enriches leads with data quality scores and intent signals, then flags contacts that need review before advancing.'
+keywords: ['ICP', 'lead enrichment', 'data score', 'intent signals', 'stage 2']
+---
+
+**Agent:** Strategic ICP Builder
+
+Stage 2 takes the prioritized account cards from Discovery and builds a detailed, scored lead profile for each contact. The agent evaluates data quality and intent signals, assigns an AI Data Score, and flags leads that need manual review before advancing to research.
+
+## What this stage does
+
+The Strategic ICP Builder processes each account from Stage 1 and:
+
+- Builds enriched profiles for contacts at each target account
+- Scores contacts 1–100 based on data quality and fit
+- Tags enrichment signals indicating the source and freshness of contact data
+- Flags low-signal leads for rep review before they enter the research stage
+
+## Rep experience
+
+Reps see a scored data table of leads. Each row is a lead card showing the contact's enrichment status and AI Data Score. Reps can filter by score threshold or sort by rank, then approve leads individually or in a batch.
+
+## Stage layout
+
+The Stage 2 UI uses a data table with a right sidebar:
+
+- **Main table:** Lead cards with avatar, name, title, company, AI Data Score, enrichment signal badges, and status chip
+- **Right sidebar:** Live Pipeline card showing leads waiting for approval and a batch approval CTA
+- **Bottom cards:** Data Decay Alert, Top Profile Fit, Source Performance
+
+## Enrichment signal types
+
+<Columns cols={2}>
+  <Card title="LinkedIn verified" icon="linkedin">
+    Contact profile confirmed active on LinkedIn.
+  </Card>
+  <Card title="Email verified" icon="envelope-circle-check">
+    Email address validated and deliverable.
+  </Card>
+  <Card title="Crunchbase match" icon="database">
+    Contact data cross-referenced against Crunchbase company records.
+  </Card>
+  <Card title="Conference speaker" icon="microphone">
+    Contact identified as a public speaker, indicating external visibility and activity.
+  </Card>
+</Columns>
+
+## Lead status types
+
+| Status | Meaning |
+|--------|---------|
+| `ENRICHED` | All key data points verified. Ready for approval. |
+| `PENDING` | Enrichment in progress or partially complete. |
+| `LOW SIGNAL` | Insufficient data quality. Flagged for manual review. |
+
+## Filter tabs
+
+- **All Scores:** Shows every lead regardless of score
+- **High Intent (>80):** Filters to leads with an AI Data Score above 80
+
+## Stats tracked
+
+<Columns cols={3}>
+  <Card title="Enrichment accuracy" icon="circle-check">
+    Percentage of lead profiles with fully verified data points.
+  </Card>
+  <Card title="Data freshness" icon="rotate">
+    Time elapsed since enrichment data was last validated.
+  </Card>
+  <Card title="Flagged for review" icon="flag">
+    Count of leads marked LOW SIGNAL that require manual inspection.
+  </Card>
+</Columns>
+
+## Output
+
+An enriched lead table containing:
+
+- AI Data Scores for every contact
+- Enrichment signal badges showing data provenance
+- Approval status per lead
+
+## Actions
+
+| Action | Description |
+|--------|-------------|
+| Approval Check (per lead) | Opens the individual lead for review and approval |
+| Approve Selected Leads | Batch approves all checked leads |
+| Advance to Stage 3 | Advances approved leads to the Lead Research stage |
+
+<Warning>
+  Only approved leads advance to Stage 3. Low Signal leads that are not manually reviewed and approved will not be included in the research stage.
+</Warning>
+
+<Info>
+  The batch approval option in the right sidebar approves all currently visible leads. If you are filtering by High Intent, only those leads will be batch-approved.
+</Info>

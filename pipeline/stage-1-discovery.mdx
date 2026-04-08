@@ -1,0 +1,81 @@
+---
+title: 'Stage 1: Discovery'
+description: 'The Forensic Research Analyst scans target accounts for buying signals, company triggers, and market context.'
+keywords: ['discovery', 'forensic', 'research', 'buying signals', 'stage 1']
+---
+
+**Agent:** FORENSIC ANALYST 01
+
+The Discovery stage is where the pipeline begins. An AI research agent analyzes each target account and surfaces the signals that make them worth pursuing right now. The output is a prioritized set of account cards, each backed by evidence the rep can use in outreach.
+
+## What this stage does
+
+The Forensic Research Analyst scans submitted target accounts for:
+
+- Active buying signals (hiring surges, recent funding, product launches)
+- Company triggers that indicate urgency or a change in status
+- Competitive landscape context and displacement opportunities
+- Pain indicators that map directly to Applause solutions
+
+The agent returns a structured, prioritized view of each account with signal cards and persona recommendations.
+
+## Rep experience
+
+Reps submit a list of target accounts. The engine returns a prioritized view with one signal card per account, showing everything the rep needs to understand why that account is worth pursuing at this moment.
+
+Each account card displays:
+
+| Field | Description |
+|-------|-------------|
+| Company name | The target organization |
+| Industry tag | Vertical classification |
+| Employee count | Company size indicator |
+| Priority badge | `HIGH`, `MEDIUM`, or `LOW` |
+| Key signal quote | The specific trigger surfaced by the agent |
+| Target persona roles | Recommended buyer roles to approach |
+
+## Stage layout
+
+The Stage 1 UI uses a two-column layout:
+
+- **Left panel:** Active Data Streams with scanning status indicators showing the agent's progress
+- **Right panel:** Discovered Signals and Triggers displayed as account cards
+
+A bottom status bar shows the active agent identifier and processing stats.
+
+## Stats tracked
+
+<Columns cols={3}>
+  <Card title="Pipeline health" icon="heart-pulse">
+    Accuracy percentage for the research output across all analyzed accounts.
+  </Card>
+  <Card title="Processing latency" icon="clock">
+    Average time per account for signal discovery and card generation.
+  </Card>
+  <Card title="Token consumption" icon="microchip">
+    Claude API usage for this stage run.
+  </Card>
+</Columns>
+
+## Output
+
+Prioritized account cards with:
+
+- Signal quotes tied to specific company events or indicators
+- Industry tags and persona mapping
+- Priority classification across all submitted accounts
+
+## Actions
+
+| Action | Description |
+|--------|-------------|
+| Rerun Agent | Re-executes the research pass against the current account list |
+| Approve Research | Advances the campaign to Stage 2 (requires approval gate) |
+
+<Warning>
+  Clicking **Approve Research** is the approval gate for Stage 2. Once approved, the ICP Builder begins processing the discovered accounts. This action cannot be undone.
+</Warning>
+
+<Tip>
+  If signal quality looks low, use **Rerun Agent** before approving. Running again with a refined account list often surfaces stronger triggers.
+</Tip>

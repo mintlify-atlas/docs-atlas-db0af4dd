@@ -1,0 +1,100 @@
+---
+title: 'Account Intelligence'
+description: 'Pipeline outputs from Stages 1–3: research, ICP profiles, and scored contacts for each target account.'
+keywords: ['account intelligence', 'ICP profiles', 'contact scoring', 'qualification signals', 'buyer roles']
+---
+
+The Account Intelligence page consolidates everything produced by the first three pipeline stages into a single view. Use it to review research findings, read ICP profiles for key stakeholders, and work through your prioritized contact list before starting outreach.
+
+## Account selector
+
+A selector at the top of the page lets you switch between the three target accounts in the campaign: **Robinhood**, **Intuit**, and **Snap**. All three sections below update immediately when you change accounts.
+
+The three demo accounts correspond to the `AccountId` type values in the data model: `robinhood`, `intuit`, and `snap`.
+
+---
+
+## Stage 1: Forensic B2B analysis
+
+This section surfaces account-level intelligence gathered during research.
+
+### Quick take
+
+A concise one-paragraph summary of the account's current business situation, strategic priorities, and relevance to your offering. Read this first to orient yourself before a call or before crafting outreach.
+
+### Recent news & signals
+
+A list of recent news items relevant to the account. Each item has a **headline** and a **detail** line that explains the signal's significance. Use these to anchor your outreach to timely, account-specific context.
+
+### Hiring signals
+
+A bulleted list of open roles or hiring patterns at the account. Hiring signals indicate investment areas and growth priorities that often correlate with budget and technology decisions.
+
+### Qualification signals
+
+Three columns assess how well the account fits your ICP:
+
+| Column | Description |
+|---|---|
+| **Positive signals** | Confirmed indicators that support pursuing the account |
+| **Potential concerns** | Friction points or risk factors to weigh before investing time |
+| **Unknown (ask in discovery)** | Open questions you should resolve early in your first conversation |
+
+<Tip>
+  Use the "Unknown" column to prepare your discovery call agenda. These are the highest-leverage questions to answer before moving the opportunity forward.
+</Tip>
+
+---
+
+## Stage 2: Strategic ICP profiles
+
+This section shows a card for each key stakeholder identified at the account. Cards appear in a three-column grid and include:
+
+- **Name and title**
+- **Background** — Professional history and relevant context
+- **Focus** — Current priorities and initiatives driving their decisions
+- **Talking points** — Specific angles to lead with when engaging this person
+
+Use these profiles to personalize your outreach and to prepare for multi-threaded conversations within the same account.
+
+---
+
+## Stage 3: Prioritized contact list
+
+A scored and ranked table of all contacts associated with the selected account. Contacts are listed in order of their score.
+
+### Table columns
+
+| Column | Description |
+|---|---|
+| **Contact** | Full name and title. Clicking the name navigates to the contact's cadence. |
+| **Score** | Numeric priority score (1–100) reflecting outreach priority based on role fit, seniority, and persona alignment |
+| **Buyer profile** | Role badge indicating how this contact fits into the buying committee |
+| **Persona** | A short excerpt of the pain-to-person mapping — how your solution maps to this contact's specific challenges |
+| **Cadence** | The cadence type (`compact`, `standard`, or `extended`) and its duration and touch count (e.g., `14d / 6 touches`) |
+| **Messaging** | A "View Cadence" link when a cadence exists, or "Pending" when Stage 4 has not been run yet |
+
+### Buyer roles
+
+Each contact is classified into one of four roles that map to their function in the buying committee:
+
+<AccordionGroup>
+  <Accordion title="Economic buyer">
+    Controls budget and final purchase decisions. Outreach should focus on business outcomes, ROI, and strategic fit.
+  </Accordion>
+  <Accordion title="Technical buyer">
+    Evaluates technical fit, integration requirements, and security. Outreach should address architecture, implementation complexity, and reliability.
+  </Accordion>
+  <Accordion title="Champion">
+    Internal advocate who drives the evaluation and builds internal consensus. Outreach should give them the narrative and proof points they need to sell internally.
+  </Accordion>
+  <Accordion title="Influencer">
+    Shapes the evaluation without holding budget or a veto. Outreach should build awareness and credibility.
+  </Accordion>
+</AccordionGroup>
+
+### Navigating to cadences
+
+When a contact has a generated cadence, their name in the Contact column is a link. Clicking it takes you directly to that contact's cadence on the [SalesLoft Cadences](/dashboard/cadences) page, anchored to their section via `#contactId`. The "View Cadence" button in the Messaging column does the same.
+
+Contacts without a cadence show **Pending** in the Messaging column. Run Stage 4 to generate their outreach sequences.

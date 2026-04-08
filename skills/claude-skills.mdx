@@ -1,0 +1,234 @@
+---
+title: "Claude Skills"
+description: "How the Outbound Engine uses structured Claude skill files to orchestrate every stage of the pipeline."
+keywords: ["claude", "skills", "prompt files", "pipeline", "CLAUDE.md"]
+---
+
+A Claude skill is a structured set of instructions that tells Claude how to behave for a specific task. The Outbound Engine uses skills to power each stage of the prospecting pipeline, from buying signal discovery through cadence generation.
+
+## Two-layer structure
+
+The engine uses two layers of skill files that work together.
+
+<CardGroup cols={2}>
+  <Card title="CLAUDE.md" icon="file" href="#claudemd-master-config">
+    The master config file. Defines pipeline rules, communication rules, cadence constraints, output formats, and safety rules. Claude reads this at the start of every session.
+  </Card>
+  <Card title="Per-stage prompt files" icon="folder-open" href="#per-stage-prompt-files">
+    One file per pipeline stage. Each defines the AI role, the task, stage-specific rules, and the structured output schema for that step.
+  </Card>
+</CardGroup>
+
+<Note>
+  Both layers are always active. CLAUDE.md sets the global constraints; the stage prompt file narrows Claude's focus to a specific task. Rules in CLAUDE.md take precedence if there is ever a conflict.
+</Note>
+
+---
+
+## CLAUDE.md — master config
+
+`CLAUDE.md` lives at the project root and acts as the master playbook for the entire engine. It is the first file Claude reads at the start of every session.
+
+**What it defines:**
+
+- **Pipeline rules** — the full stage flow from New Campaign through Export
+- **Communication rules** — be concise, no em dashes, default output formats
+- **Cadence constraints** — word limits, channel rules, and cadence length by buyer role
+- **Output formats** — `.md` for drafts, `.docx` for deliverables
+- **Safety rules** — never delete files, always ask before overwriting, ask before complex work
+
+```markdown
+# The Applause Outbound Engine
+
+## Communication Rules
+- Be concise and direct. No filler.
+- Never use em dashes. Use a period, comma, or rewrite the sentence.
+- Default output formats: .md for drafts, .docx for deliverables.
+
+## Stage Flow
+New Campaign (entry form)
+  -> Stage 1: Discovery (Forensic B2B Analysis)
+  -> Stage 2: ICP Builder (Persona matrix, segments, hooks)
+  -> Stage 3: Lead Research (Claude-powered lead list + scoring)
+  -> Stage 4: Campaign/Cadence (Multi-channel sequences)
+  -> Stage 5: Export (Compile all outputs to .docx)
+```
+
+---
+
+## Per-stage prompt files
+
+Each stage has its own prompt file stored in `_Config/`. These files define the specific role Claude plays, what it must produce, and the output schema for that stage.
+
+### Stage 1 — market research
+
+**File:** `stage-1-market-research.md`  
+**Claude persona:** Forensic B2B Research Analyst
+
+Instructs Claude to scan target accounts for buying signals, competitive displacement opportunities, and pain indicators mapped to Applause solutions.
+
+**Output:** Array of `SignalCard` objects with fields: `company`, `industry`, `employeeCount`, `priority` (HIGH / MEDIUM / LOW), `signalQuote`, `targetPersonas[]`
+
+```markdown
+# Forensic Research Analyst
+
+## Role
+You are a forensic B2B research analyst specializing in
+identifying high-value buying signals for outbound sales.
+
+## Task
+Given a list of target accounts and a vertical context,
+analyze each company for:
+- Active buying signals (hiring, funding, tech changes)
+- Competitive displacement opportunities
+- Pain indicators mapped to Applause solutions
+
+## Output Schema
+Return an array of SignalCard objects with:
+company, industry, employeeCount, priority, signalQuote,
+targetPersonas[]
+```
+
+### Stage 2 — ICP build
+
+**File:** `stage-2-icp-build.md`  
+**Claude persona:** Strategic ICP Builder
+
+Takes Stage 1 discovery output and enriches leads with data quality scores and intent signals. Classifies each contact by enrichment status.
+
+**Output:** Array of `LeadProfile` objects with fields: `name`, `title`, `company`, `score` (1–100), `role`, `enrichmentSignals[]`, `status` (enriched / pending / low-signal)
+
+```markdown
+# Strategic ICP Builder
+
+## Role
+You are a strategic ICP builder and lead enrichment agent.
+
+## Task
+Given discovery output from Stage 1, build enriched lead
+profiles for each account:
+- Score contacts 1-100 on data quality and fit
+- Tag enrichment signals (LinkedIn, email, Crunchbase)
+- Flag low-signal leads for manual review
+
+## Output Schema
+Return LeadProfile objects with:
+name, title, company, score, role, enrichmentSignals[],
+status (enriched | pending | low-signal)
+```
+
+### Stage 3 — lead research
+
+**File:** `stage-3-lead-research.md`  
+**Claude persona:** Lead Research Agent
+
+Deep research on approved leads. Classifies each contact by buyer role and maps specific pain points to each person for personalized outreach. Also assigns cadence type based on score range.
+
+**Output:** Array of `ScoredContact` objects with role classifications, talking points, pain-to-person mappings, and cadence assignments.
+
+```markdown
+# Lead Research Agent
+
+## Role
+You are a lead research and scoring specialist.
+
+## Task
+Given enriched leads from Stage 2, perform deep research:
+- Score each lead 1-100 on outreach priority
+- Classify: Economic Buyer, Technical Buyer,
+  Champion, or Influencer
+- Map specific pain points to each individual
+
+## Cadence Assignment Rules
+- Economic Buyer (80-100): Extended (21 days, 12 touches)
+- Technical Buyer (70-89): Standard (14 days, 8-10 touches)
+- Champion (60-79): Compact (7 days, 5 touches)
+- Influencer (50-59): Compact (7 days, 5 touches)
+```
+
+### Stage 4 — cold outbound cadence
+
+**File:** `stage-4-cold-outbound-cadence.md`  
+**Claude persona:** Cold Messaging Pro
+
+Generates the full multi-channel outbound cadence for each approved lead. Strictly enforces all word limits, format rules, and channel constraints from CLAUDE.md.
+
+**Output:** Array of `Cadence` objects, each containing a sequence of `CadenceTouchpoint` objects across email, LinkedIn, and phone.
+
+```markdown
+# Cold Messaging Pro
+
+## Role
+You are a cold outbound cadence specialist.
+
+## Cadence Rules (STRICT)
+Email: 120-word max. No em dashes. Email 1 never asks
+for a meeting. HTML format with <div> and <br /> tags.
+Subject lines: 1-4 words, boring > clever.
+
+Phone: Talk track under 30 sec. Voicemail under 20 sec.
+Reference same initiative from email.
+
+LinkedIn: Connection request under 300 chars.
+No pitch, no Applause mention. Messages under 75 words.
+```
+
+### Stage 5 — campaign deploy
+
+**File:** `stage-5-campaign-deploy.md`  
+**Claude persona:** Output Compiler
+
+Compiles all pipeline outputs into a single `.docx` deliverable formatted for Google Drive upload. Phase 2 will add direct SalesLoft push.
+
+**Output:** Compiled `.docx` / `.txt` briefing document with all sections from discovery through execution notes.
+
+```markdown
+# Campaign Deploy / Output Compiler
+
+## Role
+You are a document compiler and formatter.
+
+## Task
+Compile all pipeline outputs into a single .docx:
+1. Discovery intake and signal analysis
+2. ICP package with enrichment data
+3. Scored lead list with role classifications
+4. Full email sequences (HTML formatted)
+5. Phone talk tracks and voicemail scripts
+6. LinkedIn connection requests and messages
+
+## Format
+Google Docs compatible .docx with clear section headers,
+tables for lead data, and formatted email previews.
+```
+
+---
+
+## Pipeline flow
+
+Each stage feeds its structured output directly into the next. Approval gates between stages let you review and correct Claude's output before it propagates forward.
+
+<Steps>
+  <Step title="New Campaign">
+    You enter the target vertical, core business problem, and relevant Applause solutions. The engine creates a campaign object and passes the context to Stage 1.
+  </Step>
+  <Step title="Stage 1 — Discovery">
+    Claude scans for buying signals and returns prioritized `SignalCard` objects. You review and approve before advancing.
+  </Step>
+  <Step title="Stage 2 — ICP Builder">
+    Claude enriches leads from Stage 1, scores them 1–100, and classifies each by enrichment status. You approve individual leads or batch-approve the full list.
+  </Step>
+  <Step title="Stage 3 — Lead Research">
+    Claude performs deep research on approved leads, assigns buyer roles, maps pain points, and sets cadence type per contact. Approval required before Stage 4.
+  </Step>
+  <Step title="Stage 4 — Cadence generation">
+    Claude writes the full multi-channel sequence for each lead, enforcing all word limits and channel rules. You review the sequence and approve.
+  </Step>
+  <Step title="Stage 5 — Export">
+    Claude compiles all outputs into a single `.txt` briefing document, downloadable from the Briefing Doc page in the dashboard.
+  </Step>
+</Steps>
+
+<Tip>
+  Approval gates are not optional checkpoints. They are the mechanism that prevents low-quality output from one stage from cascading into the next. Always review before approving.
+</Tip>

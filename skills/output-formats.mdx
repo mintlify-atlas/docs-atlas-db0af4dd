@@ -1,0 +1,182 @@
+---
+title: "Output formats"
+description: "What each pipeline stage produces, the TypeScript interfaces behind the data, and the structure of the final briefing document."
+keywords: ["output", "types", "interfaces", "SignalCard", "LeadProfile", "ScoredContact", "Cadence", "docx"]
+---
+
+Every stage in the pipeline produces a structured output that feeds directly into the next stage. Stage 5 compiles all outputs into a single `.txt` briefing document downloadable from the dashboard.
+
+---
+
+## Stage outputs
+
+| Stage | Output type | Key fields |
+|---|---|---|
+| Stage 1 — Discovery | `SignalCard` objects | `company`, `industry`, `employeeCount`, `priority`, `signalQuote`, `targetPersonas[]` |
+| Stage 2 — ICP Builder | `LeadProfile` objects | `name`, `title`, `company`, `score`, `role`, `enrichmentSignals[]`, `status` |
+| Stage 3 — Lead Research | `ScoredContact` objects | `id`, `accountId`, `name`, `title`, `company`, `score`, `role`, `background`, `talkingPoints[]`, `painToPersonMapping`, `cadenceType`, `cadenceDays`, `cadenceTouches`, `messagingAngle` |
+| Stage 4 — Cadence | `Cadence` objects | `contactId`, `contactName`, `contactTitle`, `company`, `classification`, `cadenceType`, `tone`, `touchpoints[]` |
+| Stage 5 — Export | Compiled `.txt` briefing document | Full briefing document with all six sections |
+
+---
+
+## TypeScript interfaces
+
+These interfaces are defined in `src/data/types.ts` and represent the canonical data shapes used throughout the application.
+
+### Primitive types
+
+```typescript
+export type AccountId = "robinhood" | "intuit" | "snap";
+
+export type BuyerRole = "economic-buyer" | "technical-buyer" | "champion" | "influencer";
+
+export type Priority = "high" | "medium" | "low";
+
+export type TouchpointChannel = "email" | "linkedin" | "phone";
+
+export type CadenceType = "compact" | "standard" | "extended";
+```
+
+### ScoredContact
+
+The output of Stage 3. Each contact has been researched, scored, classified by buyer role, and assigned a cadence.
+
+```typescript
+export interface ScoredContact {
+  id: string;
+  accountId: AccountId;
+  name: string;
+  title: string;
+  company: string;
+  score: number;             // 1–100 outreach priority score
+  role: BuyerRole;           // economic-buyer | technical-buyer | champion | influencer
+  background: string;        // Research summary for this individual
+  talkingPoints: string[];   // Personalized conversation starters
+  painToPersonMapping: string; // How their specific pain maps to Applause solutions
+  cadenceType: CadenceType;  // compact | standard | extended
+  cadenceDays: number;       // Total cadence duration in days
+  cadenceTouches: number;    // Total number of touchpoints
+  messagingAngle: string;    // The core narrative angle for this contact
+}
+```
+
+### Cadence
+
+The output of Stage 4. One `Cadence` object per contact, containing the full multi-channel sequence.
+
+```typescript
+export interface Cadence {
+  contactId: string;
+  contactName: string;
+  contactTitle: string;
+  company: string;
+  classification: string;    // Human-readable role label
+  cadenceType: string;       // compact | standard | extended
+  tone: string;              // Messaging tone for this contact
+  touchpoints: CadenceTouchpoint[];
+}
+```
+
+### CadenceTouchpoint
+
+Each individual touch in a cadence sequence. Fields are channel-specific — only the fields relevant to the channel are populated.
+
+```typescript
+export interface CadenceTouchpoint {
+  day: number;                  // Day in the cadence sequence (e.g., 1, 3, 5)
+  channel: TouchpointChannel;   // email | linkedin | phone
+  type: string;                 // Touch type label (e.g., "Value-First Email")
+  subject?: string;             // Email subject line (email only)
+  htmlBody?: string;            // HTML email body using <div> and <br /> (email only)
+  linkedinText?: string;        // Connection request or message text (linkedin only)
+  talkTrack?: string;           // Phone talk track script (phone only)
+  voicemail?: string;           // Voicemail script (phone only)
+  note?: string;                // Execution note or context for the rep
+}
+```
+
+### AccountProfile
+
+The account research record that backs the Stage 1 discovery output. Captures company metadata, recent signals, key people, and the recommended approach for each account.
+
+```typescript
+export interface AccountProfile {
+  id: AccountId;
+  name: string;
+  ticker: string;
+  industry: string;
+  employees: number;
+  headquarters: string;
+  revenue: string;
+  revenueGrowth: string;
+  netIncome?: string;
+  founded: number;
+  website: string;
+  quickTake: string;
+  whatTheyDo: string;
+  recentNews: NewsItem[];
+  hiringSignals: string[];
+  keyPeople: PersonProfile[];
+  techStack: TechStackEntry[];
+  qualificationSignals: {
+    positive: string[];
+    concerns: string[];
+    unknown: string[];
+  };
+  recommendedApproach: {
+    entryPoint: string;
+    openingHook: string;
+    discoveryQuestions: string[];
+  };
+}
+```
+
+### CampaignMeta
+
+The top-level campaign record that ties together all accounts, the target vertical, and seller information.
+
+```typescript
+export interface CampaignMeta {
+  name: string;           // Campaign display name (e.g., "Fintech Vertical - Outbound Campaign")
+  vertical: string;       // Target industry (e.g., "Fintech")
+  generatedDate: string;  // ISO date string when the campaign was generated
+  seller: {
+    name: string;         // Rep's full name
+    title: string;        // Rep's job title
+    company: string;      // Always "Applause"
+  };
+  accounts: AccountId[];  // Array of target account IDs in this campaign
+}
+```
+
+---
+
+## Final briefing document
+
+Stage 5 compiles all pipeline outputs into a single `.txt` file. The document has six sections and can be downloaded from the Briefing Doc page in the dashboard.
+
+<Steps>
+  <Step title="Section 1 — Campaign overview">
+    The target vertical, core business problem, and solution fit narrative. Sets the strategic context for the rest of the document.
+  </Step>
+  <Step title="Section 2 — Discovery signals">
+    All account signal cards from Stage 1 with priority badges and supporting evidence quotes. Organized by priority (HIGH first).
+  </Step>
+  <Step title="Section 3 — ICP package">
+    Enriched lead profiles from Stage 2. Includes data quality scores, enrichment signal badges (LinkedIn, Crunchbase, Email Verified), and status classifications.
+  </Step>
+  <Step title="Section 4 — Lead research">
+    Scored contact list from Stage 3. Includes buyer role classifications, pain-to-person mappings, talking points, and cadence assignments per contact.
+  </Step>
+  <Step title="Section 5 — Outbound sequences">
+    Full cadence output from Stage 4. One sequence per contact, all channels, all touchpoints. Emails are HTML-formatted and ready to paste into a sequencing tool.
+  </Step>
+  <Step title="Section 6 — Execution notes">
+    Timing guidance, auto-pause rules (pause on reply), and follow-up triggers. Operational notes for the rep running the sequences.
+  </Step>
+</Steps>
+
+<Info>
+  Phase 2 will add direct SalesLoft API push from Stage 5, eliminating the manual copy-paste step. Until then, the `.txt` export and Google Drive share is the primary delivery mechanism.
+</Info>

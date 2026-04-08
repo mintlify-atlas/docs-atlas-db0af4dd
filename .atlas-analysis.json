@@ -1,0 +1,82 @@
+{
+  "projectType": "saas",
+  "projectName": "Applause Outbound Engine",
+  "projectDescription": "An AI-powered five-stage outbound sales pipeline that takes a list of target accounts and delivers a complete, personalized outreach package including discovery research, ICP profiles, scored leads, and multi-channel cadences.",
+  "theme": "luma",
+  "primaryColor": "#7c7c7c",
+  "lightColor": "#080808",
+  "darkColor": "#c1c1c1",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart", "how-it-works"]
+          },
+          {
+            "group": "Pipeline Stages",
+            "pages": [
+              "pipeline/overview",
+              "pipeline/stage-1-discovery",
+              "pipeline/stage-2-icp-builder",
+              "pipeline/stage-3-lead-research",
+              "pipeline/stage-4-cadences",
+              "pipeline/stage-5-export"
+            ]
+          },
+          {
+            "group": "Using the Dashboard",
+            "pages": [
+              "dashboard/account-intelligence",
+              "dashboard/cadences",
+              "dashboard/analytics",
+              "dashboard/briefing-doc",
+              "dashboard/reports"
+            ]
+          },
+          {
+            "group": "Skills & Configuration",
+            "pages": [
+              "skills/claude-skills",
+              "skills/cadence-rules",
+              "skills/output-formats"
+            ]
+          },
+          {
+            "group": "Roadmap",
+            "pages": ["roadmap/phase-2", "roadmap/integrations"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Five-stage AI-powered outbound prospecting pipeline",
+    "Forensic B2B account research with buying signal detection",
+    "Strategic ICP builder with lead enrichment and scoring",
+    "AI-generated multi-channel cadences (email, LinkedIn, phone)",
+    "Buyer role classification (Economic, Technical, Champion, Influencer)",
+    "Cadence length adapts to buyer role (Compact/Standard/Extended)",
+    "Compiled briefing doc export for Google Drive",
+    "Analytics dashboard with score distributions and channel mix",
+    "Dark mode support",
+    "Phase 2 roadmap: SalesLoft MCP integration and ZoomInfo enrichment"
+  ],
+  "publicApiSurface": [
+    "POST /api/campaign/create",
+    "POST /api/stage/discovery",
+    "POST /api/stage/icp-builder",
+    "POST /api/stage/lead-research",
+    "POST /api/stage/campaign",
+    "POST /api/stage/export",
+    "GET /api/campaign/:id",
+    "PUT /api/campaign/:id/approve",
+    "AccountProfile interface",
+    "ScoredContact interface",
+    "Cadence interface",
+    "CadenceTouchpoint interface",
+    "CampaignMeta interface"
+  ]
+}

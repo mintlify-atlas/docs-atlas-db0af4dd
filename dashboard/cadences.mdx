@@ -1,0 +1,91 @@
+---
+title: 'SalesLoft cadences'
+description: 'Multi-channel outreach sequences per contact, including email templates, LinkedIn messages, and phone scripts.'
+keywords: ['cadences', 'SalesLoft', 'outreach sequences', 'email templates', 'call scripts', 'LinkedIn']
+---
+
+The Cadences page shows all generated outreach sequences organized by account and contact. Each sequence is a vertical timeline of touchpoints across email, LinkedIn, and phone — ready to load into SalesLoft.
+
+## Page layout
+
+Cadences are grouped first by **account**, then by **contact** within each account. Each contact's sequence is a self-contained block with a header card and a timeline below it.
+
+The page automatically scrolls to a specific contact when you navigate here from the [Account Intelligence](/dashboard/account-intelligence) page via a contact name link or "View Cadence" button.
+
+---
+
+## Contact header card
+
+Each contact block opens with a summary card that identifies who the cadence is for and what approach it uses:
+
+| Field | Description |
+|---|---|
+| **Name** | Contact's full name |
+| **Title and company** | Their role and the account they belong to |
+| **Buyer role badge** | Economic Buyer, Technical Buyer, Champion, or Influencer |
+| **Cadence type** | `compact`, `standard`, or `extended` |
+| **Classification** | Strategic category for this outreach (e.g., "Exec-Level Multi-Thread") |
+| **Tone** | The voice and register to use across touchpoints (e.g., "Direct, data-driven, peer-to-peer") |
+
+---
+
+## Touchpoint timeline
+
+Below the header, touchpoints appear as a vertical timeline. A thin line runs down the left edge, with each touchpoint positioned along it.
+
+### Day badge
+
+A circular badge labeled **D1**, **D2**, and so on marks the day each touchpoint should be executed relative to the start of the cadence. The spacing between days is intentional — it mirrors the cadence's pacing strategy.
+
+### Channel icon and badge
+
+Each touchpoint shows the channel it uses:
+
+| Channel | Icon | Description |
+|---|---|---|
+| **Email** | Mail | Full HTML email body with subject line |
+| **LinkedIn** | Share | Connection request or InMail message text |
+| **Phone** | Call | Live talk track plus optional voicemail script |
+
+### Touchpoint content
+
+Content is displayed inline below the touchpoint header.
+
+<Tabs>
+  <Tab title="Email">
+    Shows the **subject line** and the **full email body**, rendered from HTML. The body is displayed in a bordered block with left-side accent styling. Use this directly as your email template in SalesLoft.
+  </Tab>
+  <Tab title="LinkedIn">
+    Shows the **message text** in a bordered block. This is your connection request message or InMail body. Keep it as-is or lightly personalize before sending.
+  </Tab>
+  <Tab title="Phone">
+    Shows two scripts:
+
+    - **Talk track** — What to say when someone answers. The script appears in quotation marks.
+    - **Voicemail** — What to say if the call goes to voicemail. Appears separately below the talk track.
+
+    Both scripts are displayed in bordered blocks with a warm accent color.
+  </Tab>
+</Tabs>
+
+<Note>
+  Some touchpoints include a **note** beneath the content — a brief instruction or context note (e.g., "Reference the prior email if they haven't replied"). Notes appear in smaller italic text.
+</Note>
+
+---
+
+## Pending accounts
+
+Intuit and Snap show a placeholder state instead of contact cadences. The placeholder displays a message:
+
+> Cadences pending. Run Stage 4 to generate [Account] outreach sequences.
+
+Once Stage 4 completes for an account, its cadences populate here and its contacts become linkable from the Account Intelligence page.
+
+---
+
+## Deep-linking to a contact
+
+Every contact block has an HTML anchor ID matching the contact's ID (e.g., `vlad-tenev`, `jeff-pinner`). You can link directly to a contact's cadence from any page using `#contactId` as a URL fragment. The page smoothly scrolls to the correct section on load.
+
+This is how the Account Intelligence contact table links work — clicking a contact name navigates to `/cadences#contactId` and lands directly on their sequence.

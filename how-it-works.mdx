@@ -1,0 +1,90 @@
+---
+title: "How it works"
+description: "The pipeline architecture behind the Applause Outbound Engine."
+---
+
+The Applause Outbound Engine runs a five-stage AI pipeline. Each stage is powered by a dedicated Claude skill file. The pipeline moves forward only when the rep explicitly approves the output.
+
+## Input
+
+A rep submits three things to start a campaign:
+
+- **Target accounts** — pasted directly or uploaded as a CSV
+- **Vertical** — the target industry
+- **Business problem** — the core pain the rep is solving for
+
+That is the only input required. The engine handles everything else.
+
+## Approval gate model
+
+Every stage produces output and waits. The rep reviews the results and clicks **Approve** before the pipeline advances. This applies to all five stages.
+
+This design keeps the rep in control. No output advances automatically.
+
+## Pipeline stages
+
+| Stage | Name | Claude skill |
+|-------|------|--------------|
+| 1 | Discovery | `forensic-b2b-analyst` |
+| 2 | ICP Builder | `strategic-icp-builder` |
+| 3 | Lead Research | `lead-research-agent` |
+| 4 | Campaign / Cadences | `cold-outbound-cadence-pro` |
+| 5 | Export | Compiles all outputs to `.txt` briefing doc |
+
+## Buyer role classifications
+
+Stage 3 classifies each lead into one of four buyer roles. The role determines how the cadence is structured in Stage 4.
+
+| Role | Score range | Description |
+|------|-------------|-------------|
+| Economic Buyer | 80-100 | Budget authority and final decision maker |
+| Technical Buyer | 70-89 | Evaluates fit and owns the technical decision |
+| Champion | 60-79 | Internal advocate who drives the evaluation |
+| Influencer | 50-59 | Shapes the decision without holding authority |
+
+## Cadence types
+
+Stage 4 generates a different cadence structure based on buyer role. Sequence length and touch frequency reflect how these roles typically engage.
+
+| Cadence | Duration | Touches | Roles |
+|---------|----------|---------|-------|
+| Compact | 7 days | 5 touches | Champions (60-79), Influencers (50-59) |
+| Standard | 14 days | 8-10 touches | Technical Buyers (70-89) |
+| Extended | 21 days | 12 touches | Economic Buyers (80-100) |
+
+Each cadence includes pre-written emails (120 words max), LinkedIn messages (75 words max), and phone talk tracks (30 seconds max before the first question).
+
+## Output
+
+Stage 5 compiles every pipeline output into a single briefing document:
+
+- Discovery intel on every target account
+- ICP analysis and enrichment data
+- Scored leads with buyer role and pain-to-person mapping
+- Complete cadences for every lead across email, LinkedIn, and phone
+
+The compiled file downloads as a `.txt` document, ready to upload to Google Drive and share with the rep.
+
+<Note>
+  Phase 2 will replace the file export with a direct SalesLoft API push, loading sequences automatically.
+</Note>
+
+## Explore each stage
+
+<CardGroup cols={2}>
+  <Card title="Stage 1: Discovery" icon="magnifying-glass" href="/pipeline/stage-1-discovery">
+    Forensic B2B analysis. Account signal cards with priority scores and persona mapping.
+  </Card>
+  <Card title="Stage 2: ICP Builder" icon="user-magnifying-glass" href="/pipeline/stage-2-icp-builder">
+    Enriched lead profiles scored by data quality and intent signals.
+  </Card>
+  <Card title="Stage 3: Lead Research" icon="chart-bar" href="/pipeline/stage-3-lead-research">
+    Buyer role classification and pain-to-person mapping for each lead.
+  </Card>
+  <Card title="Stage 4: Cadences" icon="envelope" href="/pipeline/stage-4-cadences">
+    Multi-channel sequences tailored to buyer role with strict word limits enforced.
+  </Card>
+  <Card title="Stage 5: Export" icon="file-export" href="/pipeline/stage-5-export">
+    Single compiled briefing doc with all pipeline outputs ready to execute.
+  </Card>
+</CardGroup>

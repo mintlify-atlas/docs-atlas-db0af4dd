@@ -1,0 +1,52 @@
+---
+title: 'Integrations'
+description: 'Current, planned, and under-evaluation integrations for the Applause Outbound Engine.'
+keywords: ['integrations', 'salesloft', 'zoominfo', 'claude', 'google drive', 'nooks', 'commonroom']
+---
+
+The Applause Outbound Engine is built around a small set of integrations. Phase 1 uses two. Phase 2 adds two more, with additional tools under active evaluation.
+
+<Note>
+  Integration timelines are subject to change. Phase 2 integrations are planned but not yet shipped.
+</Note>
+
+## Current integrations (Phase 1)
+
+<CardGroup cols={2}>
+  <Card title="Claude AI (Anthropic)" icon="brain" href="https://www.anthropic.com">
+    Powers all five pipeline stages via Claude skill files. Used for forensic research, lead scoring, ICP profiling, and cadence generation. No external data APIs augment this in Phase 1 — Claude handles all content generation end-to-end.
+  </Card>
+  <Card title="Google Drive" icon="google-drive" href="https://drive.google.com">
+    The final briefing document (`.txt`) is downloaded from the dashboard and can be uploaded to Google Drive. Reps share a single Drive link with everything needed to execute the campaign.
+  </Card>
+</CardGroup>
+
+## Planned integrations (Phase 2)
+
+<CardGroup cols={2}>
+  <Card title="SalesLoft" icon="bolt" href="https://salesloft.com">
+    Direct MCP integration for Stage 5. Cadences generated in Stage 4 are pushed directly into the rep's SalesLoft instance. Auto-pause on reply toggle included. No copy-paste required — sequences load automatically.
+  </Card>
+  <Card title="ZoomInfo" icon="database" href="https://www.zoominfo.com">
+    MCP integration for Stages 1 and 2. Provides real-time contact enrichment data and intent signals. Replaces Claude-only research from Phase 1 with live ZoomInfo data: verified contacts, firmographics, and buyer intent signals.
+  </Card>
+</CardGroup>
+
+## Under evaluation
+
+<CardGroup cols={2}>
+  <Card title="Nooks" icon="phone" href="https://www.nooks.in">
+    AI-powered parallel dialing platform. Under evaluation for phone touchpoints in Stage 4 cadences. Would enable reps to execute call steps directly from the engine without switching tools.
+  </Card>
+  <Card title="CommonRoom.io" icon="users" href="https://www.commonroom.io">
+    Community intelligence and buyer signal detection. Under evaluation to enhance Stage 1 discovery with community-sourced signals — product usage data, forum activity, and open-source engagement.
+  </Card>
+</CardGroup>
+
+## Additional Phase 2 automations
+
+Beyond the core integrations, Phase 2 introduces a set of automations that run after sequences are pushed to SalesLoft:
+
+- **Automated follow-up triggers**: Follow-up tasks created automatically based on prospect engagement signals (opens, clicks, replies)
+- **Pipeline tracking**: Active campaign progress tracked across all sequences in a single dashboard view
+- **Rep activity dashboards**: Per-rep visibility into sequence execution, touch completion rates, and response metrics

@@ -1,0 +1,57 @@
+---
+title: 'Pipeline overview'
+description: 'Five sequential AI-powered stages that take a list of target accounts and deliver a complete, personalized outbound package.'
+keywords: ['pipeline', 'stages', 'overview', 'outbound', 'applause']
+---
+
+The Applause Outbound Engine runs five sequential AI-powered stages. Each stage builds on the output of the previous one. An approval gate sits between every stage, ensuring a rep reviews and signs off before the engine moves forward.
+
+## Pipeline stages
+
+| # | Agent | Focus | Output |
+|---|-------|-------|--------|
+| 1 | Forensic Research Analyst | Market research, pain discovery, competitor landscape | Prioritized account cards with signal quotes |
+| 2 | Strategic ICP Builder | Target profiles, persona matrices, forensic hooks | Enriched lead table with AI Data Scores |
+| 3 | Lead Research Agent | Identify targets, score and prioritize, enrich with context | Scored lead list with role classification |
+| 4 | Cold Messaging Pro | Multi-channel: phone, email, LinkedIn | Full cadence with emails, LinkedIn messages, phone scripts |
+| 5 | Output Compiler | Compile to briefing doc / SalesLoft push (Phase 2) | Compiled `.txt` briefing document with all pipeline outputs |
+
+## How approval gates work
+
+Each stage requires explicit rep approval before the next stage begins. This prevents the engine from advancing on low-quality data and gives reps control at every step.
+
+<Steps>
+  <Step title="Run the stage">
+    The AI agent executes its task and surfaces results in the dashboard.
+  </Step>
+  <Step title="Review the output">
+    The rep reviews the generated data, cards, or cadence in the stage UI.
+  </Step>
+  <Step title="Approve to advance">
+    The rep clicks the stage approval CTA. The engine unlocks the next stage.
+  </Step>
+</Steps>
+
+<Note>
+  No stage starts automatically. Every transition requires a deliberate approval action from the rep.
+</Note>
+
+## Stage pages
+
+<CardGroup cols={2}>
+  <Card title="Stage 1: Discovery" icon="magnifying-glass" href="/pipeline/stage-1-discovery">
+    Forensic Research Analyst scans for buying signals, company triggers, and market context.
+  </Card>
+  <Card title="Stage 2: ICP Builder" icon="user-magnifying-glass" href="/pipeline/stage-2-icp-builder">
+    Strategic ICP Builder enriches leads with data quality scores and intent signals.
+  </Card>
+  <Card title="Stage 3: Lead Research" icon="chart-bar" href="/pipeline/stage-3-lead-research">
+    Lead Research Agent classifies buyers by role and maps pain points to each person.
+  </Card>
+  <Card title="Stage 4: Cadences" icon="envelope" href="/pipeline/stage-4-cadences">
+    Cold Messaging Pro generates a complete multi-channel cadence per lead.
+  </Card>
+  <Card title="Stage 5: Export" icon="file-export" href="/pipeline/stage-5-export">
+    Output Compiler packages all pipeline data into a single formatted deliverable.
+  </Card>
+</CardGroup>

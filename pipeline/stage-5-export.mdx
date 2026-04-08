@@ -1,0 +1,74 @@
+---
+title: 'Stage 5: Export'
+description: 'The Output Compiler packages all pipeline data into a single compiled briefing document downloadable directly from the dashboard.'
+keywords: ['export', 'output', 'briefing doc', 'google drive', 'salesloft', 'stage 5']
+---
+
+**Agent:** Output Compiler
+
+Stage 5 is the final step. The Output Compiler takes every artifact generated across Stages 1–4 and compiles them into a single, structured document. Reps download one file with everything they need to execute the campaign.
+
+## What this stage does
+
+The Output Compiler:
+
+- Assembles all pipeline outputs from every stage into a single document
+- Formats the document for immediate use with no additional editing required
+- Makes the compiled file available for immediate download from the Briefing Doc page
+
+## Current delivery (Phase 1)
+
+The final deliverable is a `.txt` file that can be downloaded directly from the dashboard and uploaded to Google Drive.
+
+<Steps>
+  <Step title="Pipeline completes">
+    All five stages run and are approved by the rep.
+  </Step>
+  <Step title="Navigate to Briefing Doc">
+    Go to the **Briefing Doc** page in the sidebar. Section status cards confirm which parts of the package are ready.
+  </Step>
+  <Step title="Download the file">
+    Click **Download Briefing Doc (.txt)**. The file downloads immediately to your machine, named `{campaign-name}-briefing.txt`.
+  </Step>
+  <Step title="Share via Google Drive">
+    Upload the downloaded file to Google Drive and share the link with your rep before their first call.
+  </Step>
+</Steps>
+
+## Document structure
+
+The compiled document contains six sections covering every stage of the pipeline:
+
+| Section | Contents |
+|---------|----------|
+| Campaign overview | Vertical, core problem, Applause solution fit |
+| Discovery signals | All account signal cards with priority badges and evidence |
+| ICP package | Enriched lead profiles, AI Data Scores, enrichment signal badges |
+| Lead research | Scored lead list with role classifications and pain-to-person mappings |
+| Outbound sequences | Full cadence per lead across email, LinkedIn, and phone |
+| Execution notes | Timing guidance, auto-pause rules, follow-up trigger recommendations |
+
+<Info>
+  Email sequences are included in HTML format, matching what the rep would paste into SalesLoft or another sequencing tool in Phase 1.
+</Info>
+
+## Downloading the briefing doc
+
+Reps access the compiled document from the **Briefing Doc** section of the dashboard. The page shows which pipeline sections are ready and provides the one-click download button.
+
+## Phase 2 upgrade: SalesLoft push
+
+<Note>
+  Phase 2 is not yet available. This section describes the planned upgrade.
+</Note>
+
+In Phase 2, Stage 5 will push directly to SalesLoft via API instead of generating a downloadable file.
+
+| Feature | Phase 1 | Phase 2 |
+|---------|---------|---------|
+| Delivery format | `.txt` download via dashboard | Direct SalesLoft API push |
+| Sequence loading | Rep copies and pastes | Sequences loaded automatically |
+| Follow-up triggers | Manual | Automated |
+| Pipeline tracking | Not included | Rep activity dashboards |
+
+The Phase 2 upgrade removes all manual steps between pipeline completion and execution. Sequences are loaded into the rep's SalesLoft instance automatically, with no copy-paste required.

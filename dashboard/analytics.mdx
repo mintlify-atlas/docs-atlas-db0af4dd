@@ -1,0 +1,94 @@
+---
+title: 'Analytics'
+description: 'Pipeline metrics and scoring distributions across all accounts and contacts in the campaign.'
+keywords: ['analytics', 'pipeline metrics', 'score distribution', 'channel mix', 'cadence coverage', 'buyer roles']
+---
+
+The Analytics page gives you a quantitative view of the entire pipeline — how many contacts were scored, how cadences are distributed across accounts, which channels are in use, and how each account compares at a glance.
+
+---
+
+## Summary stats
+
+Four stat cards appear across the top of the page:
+
+<Columns cols={4}>
+  <Card title="Total contacts" icon="users">
+    The total number of scored contacts across all accounts in the campaign.
+  </Card>
+  <Card title="Average score" icon="gauge">
+    The mean ICP score across all contacts, rounded to the nearest whole number.
+  </Card>
+  <Card title="Cadences complete" icon="envelope">
+    How many contacts have generated cadences out of the total. Displayed as a fraction (e.g., `3 / 9`).
+  </Card>
+  <Card title="Total touchpoints" icon="hand-pointer">
+    The sum of all touchpoints across every generated cadence.
+  </Card>
+</Columns>
+
+---
+
+## Charts and breakdowns
+
+### Score distribution
+
+A horizontal bar chart showing each contact's ICP score, sorted highest to lowest. Each bar displays:
+
+- The contact's name on the left
+- A filled bar proportional to their score (out of 100)
+- The score value inside the bar
+- The cadence type (`compact`, `standard`, or `extended`) on the right
+
+Use this chart to quickly identify your highest-priority contacts and verify that scoring aligns with your intuition about the account.
+
+### Role classification
+
+A breakdown of all contacts by buyer role. Each role shows:
+
+- A color-coded dot
+- The role label (Economic Buyer, Technical Buyer, Champion, Influencer)
+- The count of contacts in that role
+
+| Role | Color |
+|---|---|
+| Economic Buyer | Dark blue |
+| Technical Buyer | Medium blue |
+| Champion | Slate |
+| Influencer | Light grey |
+
+### Channel mix
+
+A breakdown of touchpoints by outreach channel. Each channel shows the total touchpoint count and its percentage of all touchpoints:
+
+| Channel | Description |
+|---|---|
+| **Email** | Cold email and follow-up sequences |
+| **LinkedIn** | Connection requests and InMail messages |
+| **Phone** | Live calls and voicemail drops |
+
+If no cadences have been generated yet, this section shows a placeholder message.
+
+### Cadence coverage by account
+
+Progress bars showing what percentage of contacts at each account have a generated cadence:
+
+- A **full bar** (primary color) means 100% coverage — all contacts have cadences.
+- A **partial bar** (secondary color) means cadences are in progress.
+- An **empty bar** means no cadences have been generated for that account yet.
+
+The label on the right shows the raw fraction and percentage (e.g., `3/3 (100%)`).
+
+### Account snapshot
+
+A comparison table listing all three accounts side by side:
+
+| Column | Description |
+|---|---|
+| **Account** | Company name and ticker symbol |
+| **Revenue** | Reported or estimated annual revenue |
+| **Growth** | Year-over-year revenue growth rate |
+| **Top score** | The highest ICP score among contacts at that account |
+| **Contacts** | Total number of scored contacts at the account |
+
+Use this table to compare account attractiveness and prioritize where to focus if time is limited.

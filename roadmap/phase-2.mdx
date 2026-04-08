@@ -1,0 +1,64 @@
+---
+title: 'Phase 2 roadmap'
+description: 'Planned features and automations coming to the Applause Outbound Engine after Phase 1 launch.'
+keywords: ['roadmap', 'phase 2', 'salesloft', 'zoominfo', 'enablement', 'integrations']
+---
+
+<Warning>
+  Phase 2 features are **not** in the current build. Everything described on this page is planned work that has not yet shipped.
+</Warning>
+
+## Phase 1 recap
+
+The current build covers five pipeline stages, all powered by the Claude API. No external data APIs are used in v1. The final deliverable is a compiled `.txt` briefing document downloaded directly from the dashboard and shared via Google Drive.
+
+| Stage | Agent | Output |
+|-------|-------|--------|
+| 1 | Forensic Research Analyst | Prioritized account signal cards |
+| 2 | Strategic ICP Builder | Enriched lead table with AI Data Scores |
+| 3 | Lead Research Agent | Scored lead list with role classification |
+| 4 | Cold Messaging Pro | Full multi-channel cadence per lead |
+| 5 | Output Compiler | Compiled `.txt` briefing document for Google Drive |
+
+## Phase 2 features
+
+### SalesLoft MCP integration (Stage 5)
+
+Stage 5 currently exports a `.txt` briefing document that reps download and copy-paste into SalesLoft manually. Phase 2 replaces this with a direct MCP integration.
+
+<Info>
+  The SalesLoft push will replace the current manual copy-paste workflow. Once Phase 2 ships, sequences generated in Stage 4 will load directly into the rep's SalesLoft instance with no additional steps required.
+</Info>
+
+Phase 2 Stage 5 delivers:
+
+- Direct SalesLoft API push (replacing the `.txt` download and manual copy-paste)
+- Sequences loaded automatically into the rep's SalesLoft instance
+- Automated follow-up triggers based on prospect engagement
+- Pipeline tracking dashboards across active campaigns
+- Rep activity dashboards
+
+### ZoomInfo MCP (Stages 1-2)
+
+Phase 1 relies entirely on Claude for research and enrichment. Phase 2 adds a ZoomInfo MCP integration to Stages 1 and 2, bringing in real-time contact data and intent signals.
+
+This replaces Claude-only research with live enrichment data: verified contact records, firmographic signals, and buyer intent from ZoomInfo's data network.
+
+### Stage 6: Enablement content generation
+
+A new sixth pipeline stage will generate enablement content based on the campaign package produced in Stages 1-5. Planned outputs include:
+
+- Video scripts
+- Objection handlers
+- Battle cards
+
+### Tools under evaluation
+
+Two additional tools are being evaluated for potential Phase 2 integration:
+
+- **Nooks**: AI-powered parallel dialing for phone touchpoints in cadences
+- **CommonRoom.io**: Community intelligence and buyer signal detection to enhance Stage 1 discovery
+
+<Tip>
+  While waiting for Phase 2, reps can organize their downloaded `.txt` exports in a shared Google Drive folder by campaign and vertical. A consistent folder structure now will make the transition to SalesLoft push easier once it ships.
+</Tip>
